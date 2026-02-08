@@ -1,13 +1,28 @@
 import React, { useState, useRef } from 'react';
 import { ArrowUpRight, Github, Linkedin, Twitter, Youtube } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import Profile from '../assets/profile.png';
 
 
 export const Hero: React.FC = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+  const [isSidebarHidden, setIsSidebarHidden] = useState(false);
   const imageRef = useRef<HTMLDivElement>(null);
+
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    const isScrollingDown = latest > previous;
+    const isOutsideHero = latest > window.innerHeight;
+
+    if (isOutsideHero || (isScrollingDown && latest > 150)) {
+      setIsSidebarHidden(true);
+    } else {
+      setIsSidebarHidden(false);
+    }
+  });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!imageRef.current) return;
@@ -23,14 +38,18 @@ export const Hero: React.FC = () => {
     <section id="home" className="relative min-h-screen flex flex-col justify-center overflow-hidden bg-brand-black pt-20">
       
       {/* Social Sidebar */}
-      <div className="fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-6 px-6">
+      <motion.div 
+        animate={{ x: isSidebarHidden ? 100 : 0, opacity: isSidebarHidden ? 0 : 1, y: "-50%" }}
+        transition={{ duration: 0.8 }}
+        className="fixed right-0 top-1/2 z-40 hidden lg:flex flex-col items-center gap-6 px-6"
+      >
          <div className="w-px h-12 bg-white/10"></div>
          <a href="#" className="text-gray-500 hover:text-white transition-colors hover:scale-110 duration-200"><Github className="w-5 h-5" /></a>
          <a href="#" className="text-gray-500 hover:text-white transition-colors hover:scale-110 duration-200"><Linkedin className="w-5 h-5" /></a>
          <a href="#" className="text-gray-500 hover:text-white transition-colors hover:scale-110 duration-200"><Twitter className="w-5 h-5" /></a>
          <a href="#" className="text-gray-500 hover:text-white transition-colors hover:scale-110 duration-200"><Youtube className="w-5 h-5" /></a>
          <div className="w-px h-12 bg-white/10"></div>
-      </div>
+      </motion.div>
 
       <div className="max-w-[1400px] mx-auto px-6 w-full relative z-10 flex-1 flex flex-col justify-center">
         
