@@ -90,9 +90,15 @@ export const Hero: React.FC = () => {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.1 }}
-            className="lg:col-span-4 relative lg:absolute lg:right-0 lg:bottom-[-80px] z-10 pointer-events-none"
+            className="lg:col-span-4 relative lg:absolute lg:right-0 lg:bottom-[-80px] z-10"
           >
-             <div className="relative w-full max-w-[450px] aspect-square lg:aspect-[4/5] mx-auto">
+             <div 
+               ref={imageRef}
+               onMouseMove={handleMouseMove}
+               onMouseEnter={handleMouseEnter}
+               onMouseLeave={handleMouseLeave}
+               className="relative w-full max-w-[450px] aspect-square lg:aspect-[4/5] mx-auto cursor-none"
+             >
                 {/* Gradient to blend the image bottom into the footer area */}
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-black via-transparent to-transparent z-20"></div>
                 
@@ -104,15 +110,38 @@ export const Hero: React.FC = () => {
                 {/* Back glow */}
                 <div className="absolute inset-0 bg-brand-purple-glow/20 blur-[100px] -z-10"></div>
                 
+                {/* Base Grayscale Image */}
                 <img 
                   src={Profile} 
                   alt="Developer Portrait" 
-                  className="w-full h-full object-cover object-top opacity-90 grayscale hover:grayscale-0 transition-all duration-700"
+                  className="w-full h-full object-cover object-top opacity-90 grayscale"
                   style={{ 
                     maskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)',
                     WebkitMaskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)'
                   }}
                 />
+
+                {/* Spotlight Colored Image */}
+                <motion.div
+                  className="absolute inset-0 z-30 pointer-events-none"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: isHovering ? 1 : 0 }}
+                  transition={{ duration: 0.3 }}
+                  style={{
+                    WebkitMaskImage: `radial-gradient(circle 150px at ${mousePosition.x}px ${mousePosition.y}px, black 0%, transparent 100%)`,
+                    maskImage: `radial-gradient(circle 150px at ${mousePosition.x}px ${mousePosition.y}px, black 0%, transparent 100%)`,
+                  }}
+                >
+                  <img 
+                    src={Profile} 
+                    alt="Developer Portrait Color" 
+                    className="w-full h-full object-cover object-top"
+                    style={{ 
+                      maskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)',
+                      WebkitMaskImage: 'linear-gradient(to bottom, black 60%, transparent 100%)'
+                    }}
+                  />
+                </motion.div>
              </div>
           </motion.div>
         </div>
