@@ -204,7 +204,7 @@ export const Hero: React.FC = () => {
              initial={{ opacity: 0, y: 20 }}
              animate={{ opacity: 1, y: 0 }}
              transition={{ duration: 0.6, delay: 0.8 }}
-             className="flex flex-col items-start md:items-end"
+             className="flex flex-col items-end"
           >
             <div className="text-right">
               <span className="block text-4xl font-display font-bold text-white">4+</span>
