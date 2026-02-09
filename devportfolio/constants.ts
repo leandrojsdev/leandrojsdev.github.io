@@ -20,33 +20,33 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const SKILLS: SkillCategory[] = [
   {
-    title: 'Backend Engineering',
+    title: 'Backend & Distributed Systems',
     skills: [
-      { name: 'Python', icon: Code2 },
-      { name: 'Go (Golang)', icon: Cpu },
-      { name: 'Django', icon: Server },
-      { name: 'FastAPI', icon: Terminal },
-      { name: 'REST APIs', icon: GitBranch },
+      { name: 'System Architecture', icon: Layout },
+      { name: 'High-Performance APIs', icon: Server },
+      { name: 'Python & Go Ecosystems', icon: Code2 },
+      { name: 'Concurrency & Async', icon: Cpu },
+      { name: 'Microservices Patterns', icon: GitBranch },
     ]
   },
   {
-    title: 'Data & Architecture',
+    title: 'Data & Infrastructure',
     skills: [
-      { name: 'PostgreSQL/MySQL', icon: Database },
-      { name: 'Software Architecture', icon: Layout },
-      { name: 'Docker', icon: Server },
-      { name: 'System Design', icon: Layout },
-      { name: 'TDD', icon: ShieldCheck },
+      { name: 'Database Modeling & SQL', icon: Database },
+      { name: 'Query Optimization', icon: Terminal },
+      { name: 'Docker & Containers', icon: Server },
+      { name: 'CI/CD Pipelines', icon: GitBranch },
+      { name: 'Caching Strategies', icon: Cpu },
     ]
   },
   {
-    title: 'Frontend & Tools',
+    title: 'Craftsmanship & Quality',
     skills: [
-      { name: 'React', icon: Code2 },
-      { name: 'TypeScript', icon: Code2 },
-      { name: 'JavaScript', icon: Code2 },
-      { name: 'Git/GitHub', icon: GitBranch },
-      { name: 'Linux/Unix', icon: Terminal },
+      { name: 'Clean Architecture', icon: Layout },
+      { name: 'TDD & Automated Testing', icon: ShieldCheck },
+      { name: 'Security Best Practices', icon: ShieldCheck },
+      { name: 'Domain-Driven Design', icon: Code2 },
+      { name: 'Code Review & Standards', icon: Terminal },
     ]
   }
 ];
