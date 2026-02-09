@@ -5,12 +5,28 @@ import { NAV_ITEMS } from '../constants';
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+
+      const sections = NAV_ITEMS.map(item => item.href.substring(1));
+      let current = '';
+
+      for (const section of sections) {
+        const element = document.getElementById(section);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= window.innerHeight / 3) {
+            current = section;
+          }
+        }
+      }
+      setActiveSection(current);
     };
     window.addEventListener('scroll', handleScroll);
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -39,7 +55,11 @@ export const Navbar: React.FC = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className="text-gray-400 hover:text-white text-xs font-medium uppercase tracking-wider transition-colors duration-200"
+                  className={`text-xs font-medium uppercase tracking-wider transition-all duration-300 px-3 py-1 rounded-full ${
+                    activeSection === item.href.substring(1)
+                      ? 'text-brand-purple-matte shadow-sm shadow-brand-purple-matte/20'
+                      : 'text-gray-400 hover:text-white'
+                  }`}
                 >
                   {item.label}
                 </a>

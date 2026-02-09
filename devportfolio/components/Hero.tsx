@@ -78,18 +78,20 @@ export const Hero: React.FC = () => {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="font-display font-bold text-6xl sm:text-7xl md:text-8xl lg:text-[9rem] leading-[0.9] text-white tracking-tighter"
+              className="font-display font-bold text-6xl sm:text-7xl md:text-8xl lg:text-[7rem] xl:text-[9rem] 2xl:text-[10rem] leading-[0.9] text-white tracking-tighter"
             >
-              BACKEND <br />
+              LEANDRO <br />
               <span
               style={{
                 background: 'linear-gradient(to right, #c0c0c0, rgba(42, 42, 42, 0.5))',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
-                backgroundClip: 'text'
+                backgroundClip: 'text',
+                marginLeft: '0.6em',
+                textWrap: 'nowrap',
               }}
             >
-              ARCHITECT
+              J. SANTOS
             </span>
             </motion.h1>
             
@@ -100,7 +102,7 @@ export const Hero: React.FC = () => {
               className="mt-8 flex items-center gap-4"
             >
                <div className="h-px w-12 bg-brand-purple-matte"></div>
-               <span className="text-xl text-gray-400 font-light tracking-wide">Senior Software Developer</span>
+               <span className="text-xl text-gray-400 font-light tracking-wide">Software Developer</span>
             </motion.div>
           </div>
 
@@ -176,7 +178,7 @@ export const Hero: React.FC = () => {
              className="max-w-sm"
           >
             <div className="text-4xl text-brand-purple-matte font-serif mb-0">“</div>
-            <p className="text-sm text-gray-400 leading-relaxed font-medium">
+            <p className="text-sm text-gray-400 leading-relaxed font-medium uppercase">
               SPECIALIZING IN HIGH-PERFORMANCE SYSTEMS, REST APIS, AND SCALABLE ARCHITECTURES. TURNING COMPLEX BACKEND CHALLENGES INTO ROBUST SOLUTIONS.
             </p>
           </motion.div>
@@ -206,7 +208,7 @@ export const Hero: React.FC = () => {
           >
             <div className="text-right">
               <span className="block text-4xl font-display font-bold text-white">4+</span>
-              <span className="text-xs text-gray-500 uppercase tracking-widest">Years Studying</span>
+              <span className="text-xs text-gray-500 uppercase tracking-widest">Years Building</span>
             </div>
             <div className="w-full h-px bg-white/10 my-4"></div>
             <div className="text-right">
